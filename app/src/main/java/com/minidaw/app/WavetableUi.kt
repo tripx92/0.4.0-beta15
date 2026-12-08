@@ -104,7 +104,7 @@ private fun TableScope(t: TrackUi, slot: Int, pos: Float, modifier: Modifier, on
         else { val a = FloatArray(2048); if (Native.tableFrame(t.id, slot, q / 200f, a)) a else null }
     }
     Canvas(modifier.background(Pal.bg, androidx.compose.foundation.shape.RoundedCornerShape(2.dp)).pointerInput(Unit) { detectTapGestures { spec = !spec } }
-        .pointerInput(Unit) { var cur = 0f; androidx.compose.foundation.gestures.detectVerticalDragGestures(onDragStart = { cur = curPos }) { ch, dy -> ch.consume(); cur = (cur - dy / 180.dp.toPx()).coerceIn(0f, 1f); cb?.invoke(cur) } }) {
+        .pointerInput(Unit) { var cur = 0f; detectVerticalDragGestures(onDragStart = { cur = curPos }) { ch, dy -> ch.consume(); cur = (cur - dy / 180.dp.toPx()).coerceIn(0f, 1f); cb?.invoke(cur) } }) {
         val w = size.width; val h = size.height
         drawLine(Pal.panel2, Offset(0f, h / 2), Offset(w, h / 2), 1f)
         if (wave == null) return@Canvas
